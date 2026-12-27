@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
-import { projectIcon, projectName } from '../site/content'
+import { projectName } from '../site/content'
 import './internal-app.css'
 
 type SectionId = 'dashboard' | 'bots' | 'withdraw' | 'partners' | 'transactions'
@@ -128,7 +128,7 @@ function PartnerEcosystem() {
   const [levelFilter, setLevelFilter] = useState('all')
   const [statusFilter, setStatusFilter] = useState('all')
   const [search, setSearch] = useState('')
-  const referralLink = 'https://polyrust.net/?ref=DEMO'
+  const referralLink = 'https://lamaquant.com/?ref=DEMO'
 
   const copyLink = async () => {
     try { await navigator.clipboard.writeText(referralLink); setCopied(true); window.setTimeout(() => setCopied(false), 1800) }
@@ -170,8 +170,8 @@ function Transactions() {
 export default function InternalApp() {
   const [activeSection, setActiveSection] = useState<SectionId>('dashboard')
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
-  useEffect(() => { document.title = `${projectName} | Internal Application` }, [])
   const active = useMemo(() => sections.find(section => section.id === activeSection) ?? sections[0], [activeSection])
+  useEffect(() => { document.title = `Lamaquant | ${active.label}` }, [active.label])
   const content: Record<SectionId, ReactNode> = {
     dashboard: <Dashboard />,
     bots: <TradingBots />,
@@ -183,15 +183,15 @@ export default function InternalApp() {
   return <div className="internal-app">
     {mobileNavOpen && <button className="ia-nav-scrim" type="button" aria-label="Close menu" onClick={() => setMobileNavOpen(false)} />}
     <aside className={`ia-sidebar${mobileNavOpen ? ' is-open' : ''}`}>
-      <a className="ia-brand" href="/" aria-label={`${projectName} public site`}><span className="ia-brand-icon" aria-hidden="true">{projectIcon}</span><span><strong>{projectName}</strong><small>WEB3 APPLICATION</small></span></a>
+      <a className="ia-brand" href="/" aria-label={`${projectName} public site`}><svg className="ia-brand-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4h6v17h15v3l-4 4H7z" /></svg><span><strong>{projectName}</strong><small>MARKET INTELLIGENCE</small></span></a>
       <div className="ia-sidebar-caption">WORKSPACE</div>
       <nav className="ia-side-nav" aria-label="Application navigation">{sections.map((section, index) => <button key={section.id} type="button" className={`ia-nav-item${section.id === activeSection ? ' is-active' : ''}`} aria-current={section.id === activeSection ? 'page' : undefined} onClick={() => { setActiveSection(section.id); setMobileNavOpen(false) }}><span className="ia-nav-icon"><Icon name={section.icon} /></span><span>{section.label}</span><small>0{index + 1}</small></button>)}</nav>
       <div className="ia-sidebar-bottom"><span className="ia-status-dot" /> <span>Prototype mode</span><span className="ia-version">V 0.1</span></div>
     </aside>
     <div className="ia-main-column">
-      <header className="ia-topbar"><button className="ia-mobile-menu" type="button" aria-label={mobileNavOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileNavOpen} onClick={() => setMobileNavOpen(value => !value)}><Icon name={mobileNavOpen ? 'close' : 'menu'} /></button><div className="ia-breadcrumb"><span>POLYRUST / APP</span><b>/</b><strong>{active.label}</strong></div><div className="ia-wallet"><span className="ia-wallet-status"><i />DEMO</span><Icon name="wallet" /><code>0x0000…0000</code><button type="button" disabled>Disconnect</button></div></header>
+      <header className="ia-topbar"><button className="ia-mobile-menu" type="button" aria-label={mobileNavOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={mobileNavOpen} onClick={() => setMobileNavOpen(value => !value)}><Icon name={mobileNavOpen ? 'close' : 'menu'} /></button><div className="ia-breadcrumb"><span>LAMAQUANT / APP</span><b>/</b><strong>{active.label}</strong></div><div className="ia-wallet"><span className="ia-wallet-status"><i />DEMO</span><Icon name="wallet" /><code>0x0000…0000</code><button type="button" disabled>Disconnect</button></div></header>
       <main className="ia-page-content" key={activeSection}>{content[activeSection]}</main>
-      <footer className="ia-app-footer"><span>POLYRUST · INTERNAL APPLICATION</span><span>VISUAL PROTOTYPE <i /> NO ON-CHAIN ACTIONS</span></footer>
+      <footer className="ia-app-footer"><span>LAMAQUANT · INTERNAL APPLICATION</span><span>VISUAL PROTOTYPE <i /> NO ON-CHAIN ACTIONS</span></footer>
     </div>
   </div>
 }

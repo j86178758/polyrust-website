@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import type { ReactNode } from 'react'
 import './how-it-works.css'
 
@@ -41,6 +42,7 @@ function DomainDiagram() {
 }
 
 export default function HowItWorks() {
+  useEffect(() => { document.title = 'Lamaquant | How It Works' }, [])
   return <main className="privacy-page how-page">
     <header className="privacy-header"><a href="/" className="privacy-brand" aria-label="LAMAQUANT home"><span className="privacy-brand-mark">L</span><span>LAMAQUANT</span></a><a className="privacy-back" href="/">Back to website</a></header>
     <article className="privacy-document how-document">

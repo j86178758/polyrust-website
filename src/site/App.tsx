@@ -269,6 +269,6 @@ function Footer({ paused }: { paused: boolean }) {
 
 export default function App() {
   const paused = false
-  useEffect(() => { document.title = `${publicProjectName} — Algorithmic Intelligence for Prediction Markets` }, [])
+  useEffect(() => { document.title = 'Lamaquant | Market Intelligence' }, [])
   return <><a className="skip-link" href="#about">Skip introduction</a><Header /><main><Hero paused={paused} /><About paused={paused} /><Capabilities paused={paused} /><Technology paused={paused} /><Strategies /><Partners /><Transparency /></main><Footer paused={paused} /></>
 }

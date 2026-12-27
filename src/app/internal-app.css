@@ -23,7 +23,7 @@
 .ia-icon { width: 19px; height: 19px; flex: 0 0 auto; }
 .ia-sidebar { position: sticky; top: 0; display: flex; flex: 0 0 248px; flex-direction: column; width: 248px; height: 100svh; padding: 27px 16px 18px; border-right: 1px solid var(--ia-border); background: #0b080b; }
 .ia-brand { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 10px; }
-.ia-brand-icon { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgba(239, 75, 139, .55); border-radius: 11px; background: linear-gradient(145deg, rgba(215, 40, 102, .28), rgba(69, 14, 39, .22)); box-shadow: 0 0 22px rgba(226, 42, 111, .12); color: #ff77aa; font-family: 'Material Icons'; font-size: 22px; font-weight: 400; }
+.ia-brand-icon { display: block; width: 34px; height: 34px; flex: 0 0 auto; padding: 5px; border: 1px solid rgba(239, 75, 139, .55); border-radius: 11px; background: linear-gradient(145deg, rgba(215, 40, 102, .28), rgba(69, 14, 39, .22)); box-shadow: 0 0 22px rgba(226, 42, 111, .12); color: #ff77aa; fill: currentColor; }
 .ia-brand > span:last-child { display: grid; gap: 3px; }
 .ia-brand strong { font-size: 15px; letter-spacing: .02em; }
 .ia-brand small { color: var(--ia-dim); font-size: 9px; letter-spacing: .13em; }
