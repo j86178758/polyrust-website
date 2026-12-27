@@ -255,7 +255,7 @@ function Footer({ paused }: { paused: boolean }) {
             <nav className="footer-link-group" aria-label="Legal information">
               <h3>Legal</h3>
               <a href="/privacy-policy">Privacy policy</a>
-              <a href="/terms-of-use">Terms of use</a>
+              <a href="/how-it-works">How It Works</a>
               <a href="/legal">Legal information</a>
             </nav>
           </div>
