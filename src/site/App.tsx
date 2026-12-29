@@ -233,7 +233,7 @@ function VerificationVisual() {
 }
 
 function Transparency() {
-  return <section className="editorial-section" id="transparency"><div className="transparency-layout"><Reveal className="transparency-artwork"><VerificationVisual /></Reveal><Reveal className="transparency-copy"><h2>Verify.<br />Not trust.</h2><p>{publicProjectName} is built on Web3 principles, featuring direct interaction via crypto wallets and logic defined by smart contracts.</p><p>Key operational parameters are embedded in the code and can be verified directly on the blockchain. Users can independently check the contract address, its code, and the transaction history.</p><p className="transparency-note">Transparency begins with the ability to verify the system independently.</p></Reveal></div></section>
+  return <section className="editorial-section" id="transparency"><div className="transparency-layout"><Reveal className="transparency-artwork"><VerificationVisual /></Reveal><Reveal className="transparency-copy"><h2>Transparency.<br />By design.</h2><p>{publicProjectName} is built on Web3 principles, featuring direct interaction via crypto wallets and logic defined by smart contracts.</p><p>Key operational parameters are embedded in the code and can be verified directly on the blockchain. Users can independently check the contract address, its code, and the transaction history.</p><p className="transparency-note">Transparency begins with the ability to verify the system independently.</p></Reveal></div></section>
 }
 
 function Footer({ paused }: { paused: boolean }) {
